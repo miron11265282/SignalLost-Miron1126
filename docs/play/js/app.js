@@ -1,6 +1,6 @@
 // Signal Lost — экраны, телефоны, доска улик, сохранение.
 'use strict';
-const VER = '1.0.0';
+const VER = '1.0.1';
 const GH = 'https://github.com/miron11265282/SignalLost-Miron1126', TG = 'https://t.me/miron1126';
 const KEY = 'signallost1';
 const $ = s => document.querySelector(s);
