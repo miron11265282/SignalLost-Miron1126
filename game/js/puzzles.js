@@ -15,8 +15,8 @@ const PZ = (() => {
   // ===== Фото: перепутанные и сдвинутые сектора =====
   function strips(el, it, ctx) {
     const { t } = ctx;
-    const a = shell(el, t('<b>Сектора файла перепутаны.</b> Перетаскивай полосы мышью, чтобы расставить по порядку. Колесо мыши над полосой — сдвиг по горизонтали. Верхний сектор цел.',
-      '<b>The file\'s sectors are scrambled.</b> Drag strips with the mouse to put them in order. Mouse wheel over a strip shifts it sideways. The top sector is intact.'), ctx);
+    const a = shell(el, t('<b>Сектора файла перепутаны.</b> Перетаскивай полосы мышью по порядку. Сдвиг вбок — колесо мыши или ←/→ над полосой, ↑/↓ — переставить. Зелёная метка — полоса стоит верно. Не выходит — жми «Подсказка» (H).',
+      '<b>The file\'s sectors are scrambled.</b> Drag strips into order. Shift sideways with the mouse wheel or ←/→ over a strip, ↑/↓ to move it. A green mark means the strip is right. Stuck? Press Hint (H).'), ctx);
     const src = PHOTO.render(it.scene, ctx.lang, it.stamp, ctx.cam);
     const N = 8, SH = PHOTO.H / N, STEP = 20, NS = PHOTO.W / STEP, SC = 2.2;
     const c = h('canvas', 'main'); c.width = PHOTO.W * SC; c.height = PHOTO.H * SC; a.appendChild(c);
@@ -38,7 +38,7 @@ const PZ = (() => {
         g.drawImage(src, 0, s * SH, PHOTO.W, SH, (o - PHOTO.W) * SC, dy, PHOTO.W * SC, SH * SC);
         if (!done) { g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, dy, c.width, 2); }
         if (!done && i === hov && i > 0) { g.strokeStyle = '#e3a64a'; g.lineWidth = 2; g.strokeRect(1, dy + 1, c.width - 2, SH * SC - 2); }
-        if (!done && i === 0) { g.fillStyle = 'rgba(134,194,143,.9)'; g.fillRect(0, dy, 6, SH * SC); }
+        if (!done && (i === 0 || (s === i && off[s] === 0))) { g.fillStyle = 'rgba(134,194,143,.9)'; g.fillRect(0, dy, 6, SH * SC); }
       });
       if (drag) {
         const s = order[drag.i], o = off[s] * STEP, y = drag.y - SH * SC / 2;
@@ -58,8 +58,15 @@ const PZ = (() => {
     window.addEventListener('mouseup', up);
     function up() { if (!drag) return; const ti = Math.max(1, Math.min(N - 1, Math.round((drag.y - SH * SC / 2) / (SH * SC)))); const v = order.splice(drag.i, 1)[0]; order.splice(ti, 0, v); drag = null; SND.fx.snap(); draw(); check(); }
     c.onwheel = e => { e.preventDefault(); if (done) return; const [, y] = pos(e, c); const i = rowAt(y); if (i === 0) return; const s = order[i]; off[s] = (off[s] + (e.deltaY > 0 ? 1 : -1) + NS) % NS; SND.fx.key(); draw(); check(); };
+    const kd = e => { if (done || hov < 1) return; const s2 = order[hov];
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { off[s2] = (off[s2] + (e.key === 'ArrowRight' ? 1 : -1) + NS) % NS; SND.fx.key(); }
+      else if ((e.key === 'ArrowUp' && hov > 1) || (e.key === 'ArrowDown' && hov < N - 1)) { const j = hov + (e.key === 'ArrowUp' ? -1 : 1); [order[hov], order[j]] = [order[j], order[hov]]; hov = j; SND.fx.snap(); }
+      else return; e.preventDefault(); draw(); check(); };
+    window.addEventListener('keydown', kd);
     draw();
-    return () => window.removeEventListener('mouseup', up);
+    const hint = () => { if (done) return; const i = order.findIndex((v, k) => v !== k || off[v] !== 0); if (i < 0) return; const j = order.indexOf(i); order.splice(j, 1); order.splice(i, 0, i); off[i] = 0; SND.fx.snap(); draw(); check();
+      ctx.toast(t('Полоса №' + (i + 1) + ' встала на место. Зелёная метка слева — полоса стоит верно.', 'Strip #' + (i + 1) + ' is in place. A green mark on the left means a strip is right.')); };
+    return { stop: () => { window.removeEventListener('mouseup', up); window.removeEventListener('keydown', kd); }, hint };
   }
 
   // ===== Фото: порванный снимок — плитки перемешаны и повёрнуты =====
@@ -89,6 +96,7 @@ const PZ = (() => {
         if (drag && drag.i === i) { g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(x, y, TW * SC, TH * SC); continue; }
         g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(x + 3, y + 4, TW * SC, TH * SC);
         drawTile(i, x, y);
+        if (!done && perm[i] === i && rot[i] === 0) { g.fillStyle = 'rgba(134,194,143,.95)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 18, y); g.lineTo(x, y + 18); g.fill(); }
         if (!done && hov === i) { g.strokeStyle = '#e3a64a'; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, TW * SC - 2, TH * SC - 2); }
       }
       if (drag && drag.moved) drawTile(drag.i, drag.x - TW * SC / 2, drag.y - TH * SC / 2, 0.9);
@@ -105,7 +113,10 @@ const PZ = (() => {
     }
     window.addEventListener('mouseup', up);
     draw();
-    return () => window.removeEventListener('mouseup', up);
+    const hint = () => { if (done) return; const i = perm.findIndex((v, k) => v !== k || rot[k] !== 0); if (i < 0) return; const j = perm.indexOf(i);
+      [perm[i], perm[j]] = [perm[j], perm[i]]; [rot[i], rot[j]] = [rot[j], rot[i]]; rot[i] = 0; SND.fx.snap(); draw(); check();
+      ctx.toast(t('Один кусок встал на место. Зелёный уголок — кусок лежит верно.', 'One piece is in place. A green corner means a piece is right.')); };
+    return { stop: () => window.removeEventListener('mouseup', up), hint };
   }
 
   // ===== Память: вырезание удалённых SMS из дампа флеш-памяти =====
@@ -194,7 +205,9 @@ const PZ = (() => {
       for (let i = 0; i + pat.length <= buf.length; i++) if (pat.every((b, k) => buf[i + k] === b)) { hits.push(i); for (let k = 0; k < pat.length; k++) spans[i + k].classList.add('find'); }
     };
     q.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' && hits.length) { const s = spans[hits[hp++ % hits.length]]; s.scrollIntoView({ block: 'center' }); } };
-    return () => {};
+    const hint = () => { const r = order.find(r => isOk(r) && !found.has(r.m.s)); if (!r) return; const sp = spans[r.at]; sp.scrollIntoView({ block: 'center' }); mark(r, 'hov', true); setTimeout(() => mark(r, 'hov', false), 2500);
+      ctx.toast(t('Подсвечена целая запись. Нажми на её заголовок <b>4D</b>.', 'An intact record is highlighted. Click its <b>4D</b> header.')); };
+    return { stop: () => {}, hint };
   }
 
   // ===== Диктофон: полосовой фильтр по спектрограмме =====
@@ -273,7 +286,11 @@ const PZ = (() => {
     play.onclick = () => { playing = !playing; if (playing) { SND.voiceStart(it.band); upd(); play.textContent = t('Стоп', 'Stop'); } else { SND.voiceStop(); play.textContent = t('Слушать', 'Listen'); } };
     const loop = () => { ph = (ph + 1.2) % 720; draw(); raf = requestAnimationFrame(loop); }; loop();
     upd();
-    return () => { cancelAnimationFrame(raf); SND.voiceStop(); };
+    let hn = 0;
+    const hint = () => { if (done) return; const toV = f => Math.round(Math.log(f / F0) / Math.log(F1 / F0) * 1000);
+      if (hn++ % 2 === 0) { lo.querySelector('input').value = toV(vl * 0.98); ctx.toast(t('Нижний срез поставлен. Теперь опусти верхний к верхнему краю голоса.', 'Low cut is set. Now lower the high cut to the top edge of the voice.')); }
+      else { hi.querySelector('input').value = toV(vh * 1.02); ctx.toast(t('Верхний срез поставлен.', 'High cut is set.')); } upd(); };
+    return { stop: () => { cancelAnimationFrame(raf); SND.voiceStop(); }, hint };
   }
 
   // ===== Заметка: шифр сдвига =====
@@ -303,7 +320,9 @@ const PZ = (() => {
     const kd = e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
     window.addEventListener('keydown', kd);
     upd();
-    return () => window.removeEventListener('keydown', kd);
+    const hint = () => { if (done) return; const ch = [...secret].find(c => A.includes(c.toUpperCase())).toUpperCase(); const real = A[(A.indexOf(ch) - it.key + A.length) % A.length];
+      ctx.toast(t(`Первая буква «${ch}» на самом деле «${real}». Сдвинь диск так, чтобы под «${real}» в верхнем ряду стояла «${ch}».`, `The first letter "${ch}" is really "${real}". Turn the dial until "${ch}" sits under "${real}".`)); };
+    return { stop: () => window.removeEventListener('keydown', kd), hint };
   }
   return { strips, tiles, hex: hexdump, audio, cipher, shiftText };
 })();

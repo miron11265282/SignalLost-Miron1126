@@ -1,6 +1,6 @@
 // Signal Lost — экраны, телефоны, доска улик, сохранение.
 'use strict';
-const VER = '1.0.1';
+const VER = '1.0.2';
 const GH = 'https://github.com/miron11265282/SignalLost-Miron1126', TG = 'https://t.me/miron1126';
 const KEY = 'signallost1';
 const $ = s => document.querySelector(s);
@@ -65,7 +65,7 @@ function gain(ids) {
 function title() {
   const el = $('#title'); el.innerHTML = '';
   const bg = h('div', 'bg'); bg.style.backgroundImage = `url(${PHOTO.render('festival', S.lang, '', 'new').toDataURL()})`;
-  el.append(bg, h('div', 'shade'));
+  el.append(bg, h('div', 'rain'), h('div', 'shade'), h('div', 'blinds'));
   const has = S.started;
   const inn = h('div', 'in', `<div class="tag"><span class="bars lost"><i></i><i></i><i></i><i></i></span>${t('нет сети', 'no service')}</div>
     <h1>SIGNAL <span>LOST</span></h1><div class="sub">${t('Дело Лизы Орловой', 'The Lisa Orlova case')}</div>
@@ -161,7 +161,7 @@ function desk() {
   const fo = h('div', 'dobj', `<div class="folder"><b>${t('ДЕЛО №1411', 'CASE #1411')}</b><i>${Object.keys(S.boardDone).length}/4</i></div><div class="cap">${t('Доска улик', 'Evidence board')} <span class="k">B</span></div>`); Object.assign(fo.style, { left: '1290px', top: '210px' }); fo.onclick = () => board();
   const le = h('div', 'dobj', `<div class="letters"><div></div><div></div><div></div></div><div class="cap">${t('Письма', 'Letters')}</div>`); Object.assign(le.style, { left: '1310px', top: '560px' }); le.onclick = lettersDlg;
   const mug = h('div', 'dobj', '<div class="mug"></div>'); Object.assign(mug.style, { left: '110px', top: '650px', cursor: 'default' });
-  el.append(nb, fo, le, mug, h('div', 'lamp'));
+  el.append(nb, fo, le, mug, h('div', 'lamp'), h('div', 'blinds'));
   el.querySelector('.lamp').style.pointerEvents = 'none';
   el.appendChild(topbar(t('Мастерская', 'Workshop'), t('ночь, дождь', 'night, rain'), null));
   const nxt = PHONES.slice(0, n).find(p => !S.boardDone[p.id]);
@@ -331,7 +331,7 @@ function patternLock(c) {
 // ---------- правая панель: станция ----------
 let wkClean = null;
 function work(mode) {
-  if (wkClean) { try { wkClean(); } catch (e) {} wkClean = null; }
+  if (wkClean) { try { (wkClean.stop || wkClean)(); } catch (e) {} wkClean = null; }
   const ph = D.ph, R = D.right; R.innerHTML = ''; D.work = mode;
   const head = h('div', 'wk-h'), body = h('div', 'wk-b'), foot = h('div', 'wk-f');
   R.append(head, body, foot);
@@ -344,7 +344,8 @@ function work(mode) {
       progress: () => { save(); if (D.view === 'thread:' + it.id) renderOS(); },
       done: () => solved(it) };
     wkClean = PZ[it.puzzle](body, it, ctx);
-    foot.innerHTML = `<span>${t('Прогресс сохраняется. Можно отложить и вернуться.', 'Progress is saved. You can set it aside and come back.')}</span>`;
+    foot.innerHTML = `<span>${t('Застрял? Подсказка ставит одну часть на место.', 'Stuck? A hint puts one part in place.')}</span><span class="sp"></span>`;
+    if (wkClean && wkClean.hint) { const hb = h('button', 'btn', t('Подсказка', 'Hint') + ' <span class="k">H</span>'); hb.onclick = () => { S.hints++; save(); wkClean.hint(); }; foot.appendChild(hb); D.hintBtn = hb; }
     return;
   }
   if (mode && mode.view) {
@@ -520,6 +521,7 @@ addEventListener('keydown', e => {
   if ($('#modal').className === 'on') { if (e.key === 'Escape' || e.key === 'Enter') modal(); return; }
   if (cur === 'letter' && e.key === 'Enter') { $('#letter .next').click(); return; }
   if (cur === 'device' && D.view === 'lock' && D.ph.lock.type === 'pin') { if (/^[0-9]$/.test(e.key)) pinKey(e.key); if (e.key === 'Backspace') pinKey('C'); if (e.key === 'Enter') pinKey('OK'); }
+  if ((e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') && cur === 'device' && D.work && D.work.pz && wkClean && wkClean.hint) { S.hints++; save(); wkClean.hint(); }
   if (e.key === 'Escape') { if (cur === 'device') { if (D.work) work(null); else desk(); } else if (cur === 'board') { $('#board .top [data-a=back]').click(); } else if (cur === 'desk') title(); }
   if ((e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') && ['desk', 'device', 'board'].includes(cur)) notebook();
   if ((e.key === 'b' || e.key === 'B' || e.key === 'и' || e.key === 'И') && ['desk', 'device'].includes(cur)) board();

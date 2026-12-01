@@ -6,8 +6,11 @@
 <meta name="description" content="Signal Lost — детективная головоломка: восстанавливай удалённые фото, переписку и записи со старых телефонов и раскрой историю пропавшей девушки.">
 <meta property="og:title" content="Signal Lost"><meta property="og:image" content="img/ru_strips.jpg">
 <link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--ink:#ece6da;--dim:#9b958a;--bg:#0d0f12;--pan:#15181c;--line:#262b31;--amb:#e3a64a;--ui:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--serif:Georgia,serif;--mono:Consolas,Menlo,monospace}
+:root{--ink:#e9e7e2;--dim:#9a9893;--bg:#0b0b0c;--pan:#131314;--line:#262628;--amb:#cfae72;--ui:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif;--mono:"IBM Plex Mono",Consolas,monospace}
+body:before{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:0;background:repeating-linear-gradient(-8deg,transparent 0 40px,rgba(255,250,235,.035) 40px 70px)}
+body>*{position:relative;z-index:1}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--ui)}
 a{color:inherit}
@@ -22,18 +25,18 @@ nav a{color:var(--dim);text-decoration:none;font-size:15px}nav a:hover{color:var
 html[data-l=ru] .lang [data-l=ru],html[data-l=en] .lang [data-l=en]{background:#2a2f36;color:var(--ink)}
 .hero{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;padding:70px 0 90px}
 .tag{font:600 13px var(--mono);letter-spacing:.26em;color:var(--amb);text-transform:uppercase}
-h1{font-size:76px;line-height:1;letter-spacing:-.02em;margin:16px 0 10px}h1 span{color:var(--amb)}
-.sub{font:22px var(--serif);font-style:italic;color:#cfc7b8;margin-bottom:22px}
+h1{font:700 84px/.95 var(--serif);margin:16px 0 12px}h1 span{color:var(--amb)}
+.sub{font:italic 26px var(--serif);color:#cfcac0;margin-bottom:22px}
 .lead{color:#cfc8bb;font-size:18px;max-width:470px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:6px;border:1px solid #3a3f47;background:#1c2026;color:var(--ink);text-decoration:none;font-weight:600}
 .btn:hover{background:#252a31}
-.btn.pri{background:var(--amb);border-color:var(--amb);color:#1a1307}.btn.pri:hover{background:#f0b65c}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#0b0b0c}.btn.pri:hover{background:#fff}
 .os{margin-top:14px;font-size:14px;color:var(--dim)}.os a{color:var(--dim)}.os a:hover{color:var(--ink)}
 .shot{border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #2a2f36,0 30px 60px rgba(0,0,0,.6)}
-.shot img{display:block;width:100%}
+.shot img{display:block;width:100%;filter:saturate(.85)}
 section{padding:70px 0;border-top:1px solid #1c2025}
-h2{font-size:34px;margin-bottom:10px}
+h2{font:700 40px var(--serif);margin-bottom:10px}
 .muted{color:var(--dim);max-width:720px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
 .card{background:var(--pan);border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -41,7 +44,7 @@ h2{font-size:34px;margin-bottom:10px}
 .card div{padding:16px 18px}.card b{display:block;margin-bottom:4px}.card p{color:var(--dim);font-size:15px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
 .facts div{border-left:2px solid var(--amb);padding:4px 0 4px 16px}.facts b{font-size:30px;display:block}.facts span{color:var(--dim);font-size:14px}
-.letter{background:#ede5d3;color:#2a241c;padding:40px 48px;font:19px/1.7 var(--serif);max-width:760px;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:rotate(-.5deg);margin-top:30px;white-space:pre-line}
+.letter{background:#e9e4d8;color:#222;padding:40px 48px;font:19px/1.7 var(--serif);max-width:760px;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:rotate(-.5deg);margin-top:30px;white-space:pre-line}
 .dl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .dl a{display:block;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none}.dl a:hover{border-color:#4a515b}
 .dl b{display:block}.dl span{color:var(--dim);font-size:14px}

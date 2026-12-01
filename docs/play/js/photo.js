@@ -2,7 +2,7 @@
 'use strict';
 const PHOTO = (() => {
   const W = 320, H = 240;
-  const HAND = '"Segoe Print","Ink Free","Bradley Hand","Comic Sans MS",cursive';
+  const HAND = 'Caveat,"Segoe Print",cursive';
   let seed = 1;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const lin = (g, y0, y1, stops) => { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => gr.addColorStop(o, c)); return gr; };
@@ -189,7 +189,7 @@ const PHOTO = (() => {
   };
   function degrade(g, cam) {
     const id = g.getImageData(0, 0, W, H), d = id.data;
-    const [nz, warm, sat] = cam === 'old' ? [22, 10, 0.82] : cam === 'scan' ? [10, 18, 0.55] : [7, 2, 1];
+    const [nz, warm, sat] = cam === 'old' ? [22, 4, 0.5] : cam === 'scan' ? [10, 14, 0.4] : [7, 0, 0.62];
     for (let i = 0; i < d.length; i += 4) {
       const p = i / 4, x = p % W, y = p / W | 0;
       let r = d[i], gg = d[i + 1], b = d[i + 2];
