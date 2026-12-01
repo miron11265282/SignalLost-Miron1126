@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru" data-l="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Lost — детектив о стёртых данных</title>
+<meta name="description" content="Signal Lost — детективная головоломка: восстанавливай удалённые фото, переписку и записи со старых телефонов и раскрой историю пропавшей девушки.">
+<meta property="og:title" content="Signal Lost"><meta property="og:image" content="img/ru_strips.jpg">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--ink:#ece6da;--dim:#9b958a;--bg:#0d0f12;--pan:#15181c;--line:#262b31;--amb:#e3a64a;--ui:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--serif:Georgia,serif;--mono:Consolas,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--ui)}
+a{color:inherit}
+html[data-l=ru] .en,html[data-l=en] .ru{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+nav{display:flex;align-items:center;gap:22px;height:68px}
+nav b{font-weight:800;letter-spacing:.02em}nav b span{color:var(--amb)}
+nav .sp{flex:1}
+nav a{color:var(--dim);text-decoration:none;font-size:15px}nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid #3a3f47;border-radius:6px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--dim);font:600 13px var(--ui);padding:6px 12px;cursor:pointer}
+html[data-l=ru] .lang [data-l=ru],html[data-l=en] .lang [data-l=en]{background:#2a2f36;color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;padding:70px 0 90px}
+.tag{font:600 13px var(--mono);letter-spacing:.26em;color:var(--amb);text-transform:uppercase}
+h1{font-size:76px;line-height:1;letter-spacing:-.02em;margin:16px 0 10px}h1 span{color:var(--amb)}
+.sub{font:22px var(--serif);font-style:italic;color:#cfc7b8;margin-bottom:22px}
+.lead{color:#cfc8bb;font-size:18px;max-width:470px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:6px;border:1px solid #3a3f47;background:#1c2026;color:var(--ink);text-decoration:none;font-weight:600}
+.btn:hover{background:#252a31}
+.btn.pri{background:var(--amb);border-color:var(--amb);color:#1a1307}.btn.pri:hover{background:#f0b65c}
+.os{margin-top:14px;font-size:14px;color:var(--dim)}.os a{color:var(--dim)}.os a:hover{color:var(--ink)}
+.shot{border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #2a2f36,0 30px 60px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%}
+section{padding:70px 0;border-top:1px solid #1c2025}
+h2{font-size:34px;margin-bottom:10px}
+.muted{color:var(--dim);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:right center;border-bottom:1px solid var(--line)}
+.card div{padding:16px 18px}.card b{display:block;margin-bottom:4px}.card p{color:var(--dim);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.facts div{border-left:2px solid var(--amb);padding:4px 0 4px 16px}.facts b{font-size:30px;display:block}.facts span{color:var(--dim);font-size:14px}
+.letter{background:#ede5d3;color:#2a241c;padding:40px 48px;font:19px/1.7 var(--serif);max-width:760px;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:rotate(-.5deg);margin-top:30px;white-space:pre-line}
+.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.dl a{display:block;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none}.dl a:hover{border-color:#4a515b}
+.dl b{display:block}.dl span{color:var(--dim);font-size:14px}
+footer{border-top:1px solid #1c2025;padding:36px 0 60px;color:var(--dim);font-size:15px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap}footer a{color:var(--dim)}footer a:hover{color:var(--ink)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid,.dl,.facts{grid-template-columns:1fr 1fr}h1{font-size:54px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>SIGNAL <span>LOST</span></b><div class="sp"></div>
+  <a href="#how"><span class="ru">Как играть</span><span class="en">How to play</span></a>
+  <a href="#download"><span class="ru">Скачать</span><span class="en">Download</span></a>
+  <a href="https://github.com/miron11265282/SignalLost-Miron1126">GitHub</a>
+  <div class="lang"><button data-l="ru">RU</button><button data-l="en">EN</button></div></nav>
+<div class="hero">
+  <div>
+    <div class="tag"><span class="ru">нет сети</span><span class="en">no service</span></div>
+    <h1>SIGNAL <span>LOST</span></h1>
+    <div class="sub"><span class="ru">Дело Лизы Орловой</span><span class="en">The Lisa Orlova case</span></div>
+    <p class="lead"><span class="ru">Детективная головоломка. Вам присылают старые телефоны, а вы достаёте из них то, что люди стёрли: фото, переписку, голосовые записи. Из обрывков складывается история девушки, пропавшей пятнадцать лет назад.</span><span class="en">A detective puzzle game. People send you old phones, and you pull out what was deleted: photos, chats, voice memos. The fragments add up to the story of a girl who vanished fifteen years ago.</span></p>
+    <div class="btns">
+      <a class="btn pri" href="https://github.com/miron11265282/SignalLost-Miron1126/releases/latest/download/SignalLost-Setup.exe"><span class="ru">Скачать для Windows</span><span class="en">Download for Windows</span></a>
+      <a class="btn" href="play/"><span class="ru">Играть в браузере</span><span class="en">Play in browser</span></a>
+    </div>
+    <div class="os"><a href="#download">macOS · Linux · Portable</a></div>
+  </div>
+  <div class="shot"><img class="ru" src="img/ru_strips.jpg" alt=""><img class="en" src="img/en_strips.jpg" alt=""></div>
+</div>
+</div>
+<section><div class="wrap">
+  <h2><span class="ru">Пять способов вернуть стёртое</span><span class="en">Five ways to bring back the deleted</span></h2>
+  <p class="muted"><span class="ru">Никаких таймеров и пиксель-хантинга. Каждая головоломка — то, что делают настоящие специалисты по восстановлению данных, только понятно и мышкой.</span><span class="en">No timers, no pixel hunting. Each puzzle is something real data recovery specialists do, made clear and mouse-friendly.</span></p>
+  <div class="grid">
+    <div class="card"><img class="ru" src="img/ru_hex.jpg" alt=""><img class="en" src="img/en_hex.jpg" alt=""><div><b><span class="ru">Дамп памяти</span><span class="en">Memory dump</span></b><p><span class="ru">Ищи заголовки удалённых SMS в шестнадцатеричном дампе. Битые записи — ищи копию.</span><span class="en">Find deleted text headers in a hex dump. Corrupt records? Find the copy.</span></p></div></div>
+    <div class="card"><img class="ru" src="img/ru_audio.jpg" alt=""><img class="en" src="img/en_audio.jpg" alt=""><div><b><span class="ru">Очистка записи</span><span class="en">Audio cleanup</span></b><p><span class="ru">Отрежь гул и шипение по спектрограмме — слова проявятся сами.</span><span class="en">Cut the hum and hiss on a spectrogram, and the words surface.</span></p></div></div>
+    <div class="card"><img class="ru" src="img/ru_tiles.jpg" alt=""><img class="en" src="img/en_tiles.jpg" alt=""><div><b><span class="ru">Склейка снимков</span><span class="en">Photo mending</span></b><p><span class="ru">Сектора JPEG перепутаны, снимки порваны. Собери, что видела камера.</span><span class="en">Scrambled JPEG sectors, torn prints. Rebuild what the camera saw.</span></p></div></div>
+    <div class="card"><img class="ru" src="img/ru_cipher.jpg" alt=""><img class="en" src="img/en_cipher.jpg" alt=""><div><b><span class="ru">Шифры и пароли</span><span class="en">Ciphers and codes</span></b><p><span class="ru">PIN-коды, графические ключи и заметки, которые кто-то очень не хотел показывать.</span><span class="en">PINs, pattern locks and notes someone really didn't want seen.</span></p></div></div>
+    <div class="card"><img class="ru" src="img/ru_board.jpg" alt=""><img class="en" src="img/en_board.jpg" alt=""><div><b><span class="ru">Доска улик</span><span class="en">Evidence board</span></b><p><span class="ru">Сведи найденное в выводы: кто, где, когда. Угадать не выйдет — только понять.</span><span class="en">Turn finds into conclusions: who, where, when. You can't guess, only understand.</span></p></div></div>
+    <div class="card"><img class="ru" src="img/ru_desk.jpg" alt=""><img class="en" src="img/en_desk.jpg" alt=""><div><b><span class="ru">Тихая мастерская</span><span class="en">A quiet workshop</span></b><p><span class="ru">Ночь, дождь, лампа и коробка чужих телефонов. Четыре устройства, четыре эпохи.</span><span class="en">Night, rain, a lamp and a box of strangers' phones. Four devices, four eras.</span></p></div></div>
+  </div>
+  <div class="facts">
+    <div><b>4</b><span class="ru">телефона: слайдер, раскладушка, «кирпич», смартфон</span><span class="en">phones: slider, flip, brick, smartphone</span></div>
+    <div><b>13</b><span class="ru">файлов для восстановления</span><span class="en">files to recover</span></div>
+    <div><b>3</b><span class="ru">концовки</span><span class="en">endings</span></div>
+    <div><b>RU · EN</b><span class="ru">полностью на двух языках</span><span class="en">fully in two languages</span></div>
+  </div>
+</div></section>
+<section id="how"><div class="wrap">
+  <h2><span class="ru">Первое письмо</span><span class="en">The first letter</span></h2>
+  <div class="letter"><span class="ru">«Моя сестра Лиза пропала 14 октября 2011 года, в ночь Праздника маяка в Сольске. Ей было девятнадцать. Полиция решила, что она утонула.
+
+Я не верю. Неделю назад на чердаке старой радиостанции нашли её телефон. Отправляю его вам.
+
+Пожалуйста. Мне нужно знать. — Артём»</span><span class="en">"My sister Lisa went missing on October 14, 2011, the night of the Lighthouse Festival in Solsk. She was nineteen. The police decided she drowned.
+
+I don't believe it. A week ago her phone was found in the attic of the old radio station. I'm sending it to you.
+
+Please. I need to know. — Artyom"</span></div>
+  <p class="muted" style="margin-top:30px"><span class="ru">Мышь — всё. <b>N</b> — блокнот улик, <b>B</b> — доска, <b>Esc</b> — назад, <b>F11</b> — во весь экран. Прогресс сохраняется сам.</span><span class="en">Mouse does everything. <b>N</b> — notebook, <b>B</b> — board, <b>Esc</b> — back, <b>F11</b> — fullscreen. Progress saves automatically.</span></p>
+</div></section>
+<section id="download"><div class="wrap">
+  <h2><span class="ru">Скачать</span><span class="en">Download</span></h2>
+  <p class="muted"><span class="ru">Бесплатно. Установленная версия для Windows обновляется сама.</span><span class="en">Free. The installed Windows version updates itself.</span></p>
+  <div class="dl">
+    <a href="https://github.com/miron11265282/SignalLost-Miron1126/releases/latest/download/SignalLost-Setup.exe"><b>Windows</b><span class="ru">установщик .exe</span><span class="en">installer .exe</span></a>
+    <a href="https://github.com/miron11265282/SignalLost-Miron1126/releases/latest/download/SignalLost-Portable.exe"><b>Windows Portable</b><span class="ru">без установки</span><span class="en">no install</span></a>
+    <a href="https://github.com/miron11265282/SignalLost-Miron1126/releases/latest/download/SignalLost-Mac-arm64.dmg"><b>macOS</b><span>Apple Silicon · <span class="ru">для Intel — в релизах</span><span class="en">Intel in releases</span></span></a>
+    <a href="https://github.com/miron11265282/SignalLost-Miron1126/releases/latest/download/SignalLost-Linux.AppImage"><b>Linux</b><span>AppImage · deb</span></a>
+  </div>
+  <p class="os" style="margin-top:18px"><a href="https://github.com/miron11265282/SignalLost-Miron1126/releases"><span class="ru">Все версии и файлы</span><span class="en">All versions and files</span></a></p>
+</div></section>
+<footer><div class="wrap">
+  <span>Signal Lost · Miron1126</span>
+  <a href="https://github.com/miron11265282/SignalLost-Miron1126">GitHub</a>
+  <a href="https://t.me/miron1126">Telegram</a>
+  <a href="https://miron11265282.github.io/"><span class="ru">Другие проекты</span><span class="en">Other projects</span></a>
+  <span class="ru">Все люди, места и устройства вымышлены.</span><span class="en">All people, places and devices are fictional.</span>
+</div></footer>
+<script>
+const set=l=>{document.documentElement.dataset.l=l;document.documentElement.lang=l;try{localStorage.slLang=l}catch(e){}};
+set(localStorage.slLang||((navigator.language||'ru').startsWith('ru')?'ru':'en'));
+document.querySelector('.lang').onclick=e=>{if(e.target.dataset.l)set(e.target.dataset.l)};
+</script>
+</body>
+</html>

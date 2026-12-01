@@ -1,0 +1,35 @@
+{
+  "name": "signal-lost",
+  "productName": "Signal Lost",
+  "version": "1.0.0",
+  "description": "Signal Lost — detective puzzle about recovering deleted data from old phones",
+  "author": "Miron1126",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.miron1126.signallost",
+    "productName": "Signal Lost",
+    "files": ["main.js", "preload.js", "app/**/*"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "publish": [{ "provider": "github", "owner": "miron11265282", "repo": "SignalLost-Miron1126", "releaseType": "release" }],
+    "win": { "icon": "build/icon.png", "target": ["nsis", "portable"] },
+    "nsis": {
+      "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true,
+      "shortcutName": "Signal Lost", "artifactName": "SignalLost-Setup.exe", "installerLanguages": ["ru_RU", "en_US"], "language": "1049",
+      "runAfterFinish": true, "menuCategory": false, "deleteAppDataOnUninstall": false
+    },
+    "portable": { "artifactName": "SignalLost-Portable.exe" },
+    "mac": { "icon": "build/icon.png", "category": "public.app-category.puzzle-games", "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }], "artifactName": "SignalLost-Mac-${arch}.${ext}", "identity": null },
+    "linux": { "icon": "build/icon.png", "category": "Game", "target": ["AppImage", "deb"], "artifactName": "SignalLost-Linux.${ext}", "maintainer": "Miron1126" }
+  }
+}
