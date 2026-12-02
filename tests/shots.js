@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
     await open(1, 'm_voice', 'rec'); await p.evaluate(() => { const [a, b] = document.querySelectorAll('.aud input'); a.value = 560; b.value = 820; a.oninput(); }); await p.waitForTimeout(200); await s('audio');
     await open(3, 'a_kids', 'gal'); await s('tiles');
     await open(2, 'v_note', 'note'); for (let k = 0; k < 2; k++) await p.keyboard.press('ArrowRight'); await s('cipher');
-    await p.evaluate(() => { S.board.mark = { 0: 'severny', 1: 'goose' }; board('mark'); }); await p.waitForTimeout(300); await s('board');
+    await p.evaluate(() => { C.board.mark = { 0: 'severny', 1: 'goose' }; board('mark'); }); await p.waitForTimeout(300); await s('board');
     await p.close();
   }
   await b.close();

@@ -187,6 +187,99 @@ const PHOTO = (() => {
     g.fillStyle = lin(g, 0, 140, [[0, '#0c1a2c'], [1, '#3b5a7a']]); g.fillRect(0, 0, W, 140);
     sea(g, 138, '#24405a', '#08121e', '#a8c8e8', 120);
   };
+
+  function rainOver(g, n, a) { g.strokeStyle = `rgba(200,215,235,${a || 0.22})`; g.lineWidth = 1; for (let i = 0; i < n; i++) { const x = rnd() * W, y = rnd() * H, l = 5 + rnd() * 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 2, y + l); g.stroke(); } }
+  function lamp(g, x, y, r, col) { const l = g.createRadialGradient(x, y, 0, x, y, r); l.addColorStop(0, col); l.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = l; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); }
+  function bricks(g, x0, y0, w, h, base) {
+    g.fillStyle = base; g.fillRect(x0, y0, w, h);
+    for (let y = y0; y < y0 + h; y += 8) for (let x = x0 - ((y / 8) % 2) * 9; x < x0 + w; x += 18) { g.fillStyle = `rgba(0,0,0,${0.12 + rnd() * 0.2})`; g.fillRect(x, y, 17, 1); g.fillRect(x, y, 1, 8); g.fillStyle = `rgba(255,255,255,${rnd() * 0.04})`; g.fillRect(x + 1, y + 1, 16, 6); }
+  }
+  // тетрадь в клетку с расчётами
+  S.ledger = (g, L) => {
+    g.fillStyle = '#2a2420'; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(160, 122); g.rotate(-0.05);
+    g.fillStyle = '#ece6d6'; g.fillRect(-140, -104, 280, 206);
+    g.strokeStyle = 'rgba(90,120,170,.25)'; for (let x = -140; x < 140; x += 9) { g.beginPath(); g.moveTo(x, -104); g.lineTo(x, 102); g.stroke(); } for (let y = -104; y < 102; y += 9) { g.beginPath(); g.moveTo(-140, y); g.lineTo(140, y); g.stroke(); }
+    g.strokeStyle = 'rgba(190,60,60,.5)'; g.beginPath(); g.moveTo(-112, -104); g.lineTo(-112, 102); g.stroke();
+    const c = '#22305e', ru = L === 'ru';
+    hand(g, ru ? 'Реклама «Сфера» — эфир' : '"Sfera" ads — airtime', -104, -80, 16, c, 0);
+    const rows = ru ? [['янв', '120 000', '40 000'], ['фев', '160 000', '40 000'], ['мар', '120 000', '?']] : [['Jan', '120 000', '40 000'], ['Feb', '160 000', '40 000'], ['Mar', '120 000', '?']];
+    hand(g, ru ? 'по счёту   по эфиру' : 'billed     aired', -40, -54, 14, '#555', 0);
+    rows.forEach((r, i) => { hand(g, r[0], -104, -30 + i * 26, 16, c, 0); hand(g, r[1], -44, -30 + i * 26, 16, c, 0); hand(g, r[2], 40, -30 + i * 26, 16, c, 0); });
+    hand(g, ru ? 'разница → К.' : 'difference → K.', -100, 56, 17, '#8a2a24', -0.03);
+    g.strokeStyle = '#8a2a24'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(84, 28, 30, 13, 0, 0, 7); g.stroke();
+    g.restore();
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(286, 216, 34, 12, 0, 0, 7); g.fill();
+    g.fillStyle = '#6b4a2e'; g.fillRect(250, 190, 9, 50);
+  };
+  // студия: пульт, микрофон, лампа «ЭФИР»
+  S.dj = (g, L) => {
+    g.fillStyle = lin(g, 0, H, [[0, '#14141a'], [1, '#08080b']]); g.fillRect(0, 0, W, H);
+    for (let x = 0; x < W; x += 16) for (let y = 0; y < 120; y += 16) { g.fillStyle = (x + y) % 32 ? '#1b1b22' : '#16161c'; g.fillRect(x, y, 15, 15); }
+    g.fillStyle = '#3a0e0c'; g.fillRect(212, 18, 76, 24); lamp(g, 250, 30, 60, 'rgba(255,70,50,.55)');
+    g.fillStyle = '#ff6a50'; g.font = 'bold 15px "IBM Plex Mono",monospace'; g.fillText(L === 'ru' ? 'ЭФИР' : 'ON AIR', 222, 36);
+    g.fillStyle = '#26262c'; g.beginPath(); g.moveTo(20, 170); g.lineTo(300, 170); g.lineTo(318, 240); g.lineTo(2, 240); g.fill();
+    for (let i = 0; i < 12; i++) { const x = 40 + i * 21; g.fillStyle = '#111'; g.fillRect(x, 182, 4, 40); g.fillStyle = '#ddd'; g.fillRect(x - 4, 190 + rnd() * 26, 12, 6); g.fillStyle = ['#c84', '#4a8', '#48c'][i % 3]; g.beginPath(); g.arc(x + 2, 176, 3, 0, 7); g.fill(); }
+    g.strokeStyle = '#333'; g.lineWidth = 3; g.beginPath(); g.moveTo(300, 60); g.lineTo(230, 100); g.lineTo(190, 118); g.stroke();
+    g.fillStyle = '#4a4a50'; g.beginPath(); g.ellipse(176, 124, 16, 22, -0.5, 0, 7); g.fill();
+    g.fillStyle = '#222'; for (let i = 0; i < 6; i++) g.fillRect(166 + i * 3, 110, 1, 28);
+    lamp(g, 80, 90, 70, 'rgba(240,190,120,.18)');
+    person(g, 86, 172, 80, '#0e0e12'); g.fillStyle = '#0e0e12'; g.beginPath(); g.arc(86, 104, 15, 3.4, 6.0); g.lineWidth = 4; g.strokeStyle = '#2b2b30'; g.stroke();
+  };
+  // окно студии ночью, снаружи, дождь
+  S.window = (g, L) => {
+    g.fillStyle = '#0a0c12'; g.fillRect(0, 0, W, H);
+    bricks(g, 0, 0, W, H, '#2a1d19');
+    g.fillStyle = '#e8c27e'; g.fillRect(96, 46, 128, 96); lamp(g, 160, 94, 120, 'rgba(240,190,110,.35)');
+    g.fillStyle = '#c59a5c'; g.fillRect(96, 46, 128, 30);
+    person(g, 140, 142, 70, '#1d1410'); person(g, 188, 142, 64, '#2b1c14');
+    g.fillStyle = '#9d3a30'; g.fillRect(180, 98, 18, 4); g.fillRect(194, 98, 4, 30);
+    g.fillStyle = '#16110f'; g.fillRect(158, 46, 4, 96); g.fillRect(96, 92, 128, 3); g.lineWidth = 6; g.strokeStyle = '#120d0b'; g.strokeRect(93, 43, 134, 102);
+    g.fillStyle = '#100c0a'; g.fillRect(84, 146, 152, 8);
+    rainOver(g, 220, 0.25);
+  };
+  // чёрный ход, фонарь, человек с сумкой
+  S.backdoor = (g) => {
+    bricks(g, 0, 0, W, 190, '#241c1a');
+    g.fillStyle = '#0d0f12'; g.fillRect(0, 190, W, 50); for (let i = 0; i < 30; i++) { g.fillStyle = `rgba(255,220,160,${rnd() * 0.12})`; g.fillRect(rnd() * W, 192 + rnd() * 46, 10 + rnd() * 30, 1); }
+    g.fillStyle = '#33302c'; g.fillRect(118, 70, 70, 120); g.fillStyle = '#1b1a18'; g.fillRect(124, 76, 58, 114); g.fillStyle = '#7a6b4e'; g.fillRect(170, 132, 5, 3);
+    g.fillStyle = '#222'; g.fillRect(146, 46, 16, 6); lamp(g, 154, 54, 110, 'rgba(255,205,130,.5)');
+    person(g, 222, 196, 84, '#0b0a0a'); g.fillStyle = '#0b0a0a'; g.fillRect(232, 154, 22, 18);
+    g.fillStyle = '#5a1f1a'; g.fillRect(212, 124, 20, 4);
+    rainOver(g, 120, 0.18);
+  };
+  // машина у реки, фары выключены
+  S.rivercar = (g) => {
+    g.fillStyle = lin(g, 0, 110, [[0, '#07090f'], [1, '#1a2230']]); g.fillRect(0, 0, W, 110);
+    g.fillStyle = '#0c0f14'; g.beginPath(); g.moveTo(0, 96); for (let x = 0; x <= W; x += 20) g.lineTo(x, 86 + rnd() * 14); g.lineTo(W, 112); g.lineTo(0, 112); g.fill();
+    sea(g, 110, '#1a2533', '#05070b', '#8aa2c0', 90);
+    g.fillStyle = '#15130f'; g.beginPath(); g.moveTo(0, 170); g.quadraticCurveTo(160, 150, 320, 176); g.lineTo(320, 240); g.lineTo(0, 240); g.fill();
+    g.fillStyle = '#202326'; g.beginPath(); g.moveTo(80, 182); g.lineTo(96, 158); g.lineTo(170, 152); g.lineTo(196, 166); g.lineTo(236, 170); g.lineTo(240, 190); g.lineTo(78, 196); g.fill();
+    g.fillStyle = '#3c4650'; g.beginPath(); g.moveTo(104, 162); g.lineTo(166, 157); g.lineTo(184, 167); g.lineTo(100, 172); g.fill();
+    g.fillStyle = '#0a0a0a'; [104, 210].forEach(x => { g.beginPath(); g.arc(x, 194, 11, 0, 7); g.fill(); });
+    g.fillStyle = '#2b2e33'; g.beginPath(); g.moveTo(140, 172); g.lineTo(134, 138); g.lineTo(150, 136); g.lineTo(152, 172); g.fill();
+    lamp(g, 290, 60, 30, 'rgba(255,230,190,.35)');
+  };
+  // перрон на рассвете: двое, папка, шарф
+  S.platform = (g) => {
+    g.fillStyle = lin(g, 0, 130, [[0, '#2b3341'], [0.7, '#7d7f86'], [1, '#c9b8a0']]); g.fillRect(0, 0, W, 130);
+    g.fillStyle = '#1a1c20'; for (let i = 0; i < 6; i++) g.fillRect(20 + i * 56, 30, 3, 100); g.fillRect(0, 30, W, 4);
+    g.fillStyle = '#2f3237'; g.fillRect(0, 130, W, 110);
+    g.fillStyle = '#c9b13c'; g.fillRect(0, 150, W, 3);
+    g.fillStyle = '#16181b'; g.fillRect(0, 154, W, 4);
+    for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * 0.05})`; g.fillRect(rnd() * W, 160 + rnd() * 80, 20 + rnd() * 40, 1); }
+    g.fillStyle = '#3b3f47'; g.fillRect(250, 70, 70, 82); g.fillStyle = '#8f9db0'; for (let i = 0; i < 3; i++) g.fillRect(258 + i * 20, 82, 14, 20);
+    person(g, 150, 222, 96, '#14161a'); g.fillStyle = '#d9d2bf'; g.fillRect(160, 168, 16, 22);
+    person(g, 214, 216, 78, '#1d1f24'); g.fillStyle = '#9d3a30'; g.fillRect(203, 155, 22, 4); g.fillRect(219, 155, 4, 36);
+    for (let i = 0; i < 80; i++) { g.fillStyle = `rgba(220,220,230,${rnd() * 0.08})`; g.fillRect(rnd() * W, rnd() * H, 3, 3); }
+  };
+  // обои: окно в дождь
+  S.rain = (g) => {
+    g.fillStyle = lin(g, 0, H, [[0, '#1c2430'], [1, '#0b0e14']]); g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 26; i++) lamp(g, rnd() * W, 120 + rnd() * 120, 10 + rnd() * 26, `rgba(${200 + rnd() * 55 | 0},${150 + rnd() * 80 | 0},90,.35)`);
+    for (let i = 0; i < 90; i++) { const x = rnd() * W, y = rnd() * H, r = 1 + rnd() * 3; g.fillStyle = 'rgba(220,230,245,.25)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(x - r / 2, y - r / 2, 1, 1); }
+    rainOver(g, 60, 0.12);
+  };
   function degrade(g, cam) {
     const id = g.getImageData(0, 0, W, H), d = id.data;
     const [nz, warm, sat] = cam === 'old' ? [22, 4, 0.5] : cam === 'scan' ? [10, 14, 0.4] : [7, 0, 0.62];

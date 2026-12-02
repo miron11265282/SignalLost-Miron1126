@@ -29,9 +29,9 @@ const WORDS = {
   jail: { cat: 'what', t: T('приговор Гусю', "Goose's sentence") },
   car: { cat: 'what', t: T('машина', 'a car') },
 };
-const START_WORDS = ['lisa', 'artyom', 'viktor', 'lighthouse', 'square', 'oct14', 't2300', 'car'];
+const START_LISA = ['lisa', 'artyom', 'viktor', 'lighthouse', 'square', 'oct14', 't2300', 'car'];
 
-const LETTER = T(
+const LETTER_LISA = T(
   `Здравствуйте.
 
 Мне сказали, что вы умеете доставать из старых телефонов то, что люди стёрли.
@@ -59,7 +59,7 @@ Please. I need to know.
 
 — Artyom`);
 
-const PHONES = [
+const PHONES_LISA = [
   {
     id: 'lisa', model: 'slider', modelName: 'Vela S21', year: 2011,
     title: T('Телефон Лизы', "Lisa's phone"),
@@ -207,7 +207,7 @@ const PHONES = [
   },
 ];
 
-const ENDINGS = {
+const ENDINGS_LISA = {
   call: {
     btn: T('Позвонить Артёму и рассказать всё', 'Call Artyom and tell him everything'),
     title: T('Набережная', 'The seafront'),
@@ -260,4 +260,12 @@ const ACH = [
   { id: 'end_call', t: T('Дом', 'Home'), d: T('Концовка «Набережная»', 'Ending "The seafront"') },
   { id: 'end_write', t: T('Своими словами', 'In your own words'), d: T('Концовка «Ответ»', 'Ending "The reply"') },
   { id: 'end_police', t: T('По правилам', 'By the book'), d: T('Концовка «Дело закрыто»', 'Ending "Case closed"') },
+];
+
+// Архив дел. Новые дела добавляются сюда (см. js/cases/*.js — они дописывают CASES.push(...)).
+const CASES = [
+  { id: 'lisa', no: 1, year: 2011, title: T('Дело Лизы Орловой', 'The Lisa Orlova case'), short: T('Пропавшая в ночь маяка', 'Gone on Lighthouse Night'),
+    from: T('Посылка №1 · от Артёма Орлова', 'Parcel no. 1 · from Artyom Orlov'), letter: LETTER_LISA, phones: PHONES_LISA, endings: ENDINGS_LISA, start: START_LISA,
+    num: '1411', board: T('Дело №1411 · Лиза Орлова', 'Case #1411 · Lisa Orlova'),
+    final: { title: T('Вы знаете правду', 'You know the truth'), text: T('Лиза жива. Пятнадцать лет она ждала, когда сможет вернуться, и выбрала вас, чтобы правда дошла до брата. Её номер — в последнем телефоне. Номер Артёма — в вашем.', 'Lisa is alive. For fifteen years she waited until she could come back, and she chose you to carry the truth to her brother. Her number is in the last phone. Artyom\'s is in yours.'), shot: 'cafe' } },
 ];

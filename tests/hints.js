@@ -5,8 +5,8 @@ const { chromium } = require('playwright');
   await p.goto('http://localhost:8811/'); await p.waitForTimeout(300);
   for (const [pi, id] of [[0, 'l_fest'], [0, 'l_note'], [0, 'l_msg'], [1, 'm_voice'], [2, 'v_note']]) {
     await p.evaluate(([pi, id]) => { device(PHONES[pi]); work({ pz: D.ph.items.find(x => x.id === id) }); }, [pi, id]); await p.waitForTimeout(300);
-    for (let k = 0; k < 14 && !(await p.evaluate(id => !!S.solved[id], id)); k++) { await p.keyboard.press('h'); await p.waitForTimeout(120); if (id === 'l_msg') await p.locator('.hex .b.hdr.hov').first().click().catch(() => {}); if (id === 'v_note' && k === 0) { const key = await p.evaluate(() => D.ph.items[0].key); for (let j = 0; j < key; j++) await p.keyboard.press('ArrowRight'); } }
+    for (let k = 0; k < 14 && !(await p.evaluate(id => !!C.solved[id], id)); k++) { await p.keyboard.press('h'); await p.waitForTimeout(120); if (id === 'l_msg') await p.locator('.hex .b.hdr.hov').first().click().catch(() => {}); if (id === 'v_note' && k === 0) { const key = await p.evaluate(() => D.ph.items[0].key); for (let j = 0; j < key; j++) await p.keyboard.press('ArrowRight'); } }
     if (id === 'l_fest') await p.screenshot({ path: '../shots/hint_strips.png' });
-    console.log(id, await p.evaluate(id => !!S.solved[id], id));
+    console.log(id, await p.evaluate(id => !!C.solved[id], id));
   }
   console.log(errs); await b.close(); })();

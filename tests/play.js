@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   await p.goto('http://localhost:8811/'); await p.waitForTimeout(500);
   const sh = async n => p.screenshot({ path: `/home/user/signallost/shots/${L}_${n}.png` });
   await sh('01_title');
-  await p.click('[data-a=new]'); await p.waitForTimeout(400); await sh('02_letter');
+  await p.click('[data-a=arc]'); await p.waitForTimeout(300); await sh('02a_archive'); await p.click('.afolder'); await p.waitForTimeout(400); await sh('02_letter');
   await p.keyboard.press('Enter'); await p.waitForTimeout(400); await sh('03_desk');
   for (let pi = 0; pi < 4; pi++) {
     await p.evaluate(i => device(PHONES[i]), pi); await p.waitForTimeout(300);
@@ -43,14 +43,14 @@ const { chromium } = require('playwright');
         await p.evaluate(id => solved(D.ph.items.find(x => x.id === id)), id);
       }
       await p.waitForTimeout(1500);
-      const ok = await p.evaluate(id => !!S.solved[id], id);
+      const ok = await p.evaluate(id => !!C.solved[id], id);
       if (!ok) errs.push('not solved ' + id);
     }
     await sh(`08_after${pi}`);
     await p.evaluate(i => board(PHONES[i].id), pi); await p.waitForTimeout(300);
     // заполнить через поповер (первый пропуск) и остальное напрямую
     await p.locator('.blank').first().click(); await p.waitForTimeout(150); if (pi === 0) await sh('09_pop');
-    await p.evaluate(i => { const ph = PHONES[i]; ph.board.parts.filter(x => x.b).forEach((x, k) => S.board[ph.id][k] = x.b); board(ph.id); }, pi);
+    await p.evaluate(i => { const ph = PHONES[i]; ph.board.parts.filter(x => x.b).forEach((x, k) => C.board[ph.id][k] = x.b); board(ph.id); }, pi);
     await p.waitForTimeout(200); if (pi === 0) await sh('10_board');
     await p.click('#board .res .btn.pri'); await p.waitForTimeout(2200);
     if (pi < 3) { await sh(`11_letter${pi}`); await p.keyboard.press('Enter'); await p.waitForTimeout(300); }

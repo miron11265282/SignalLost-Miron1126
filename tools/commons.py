@@ -4,12 +4,12 @@ import sys, json, time, os, re, urllib.request, urllib.parse
 UA = "SignalLostBot/1.0 (https://github.com/miron11265282/SignalLost-Miron1126; game asset fetch)"
 API = "https://commons.wikimedia.org/w/api.php"
 def get(url, raw=False):
-    for i in range(5):
+    for i in range(40):
         try:
             r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40)
             b = r.read(); return b if raw else json.loads(b)
         except urllib.error.HTTPError as e:
-            if e.code == 429: time.sleep(15 + i * 15); continue
+            if e.code == 429: time.sleep(90); continue
             raise
     raise SystemExit("rate limited: " + url)
 def search(q, n=24, width=250):
