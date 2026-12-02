@@ -404,3 +404,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .exp.on{border-color:var(--ink)}.exp.set{color:var(--grn)}
 .exif canvas.main{cursor:crosshair;width:510px;flex:none}
 .exi{width:240px;flex:none}
+
+.ptr{float:right;width:104px;height:130px;margin:0 0 8px 14px;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.5);transform:rotate(1.5deg)}
+
+.ccard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;animation:ccin 1.6s ease both;transition:opacity .6s}
+.ccard.out{opacity:0}
+.ccard .cn{font:600 15px var(--mono);letter-spacing:.5em;color:var(--amb)}
+.ccard .cy{font:400 22px var(--mono);letter-spacing:.3em;color:var(--dim)}
+.ccard .ct{font:700 76px/1.1 var(--serif);color:var(--ink);letter-spacing:.02em;text-shadow:0 4px 30px #000}
+@keyframes ccin{from{opacity:0;transform:translateY(14px);letter-spacing:.1em}to{opacity:1;transform:none}}

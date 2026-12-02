@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   await p.goto('http://localhost:8811/'); await p.waitForTimeout(500);
   const sh = async n => p.screenshot({ path: `/home/user/signallost/shots/${L}_${n}.png` });
   await sh('01_title');
-  await p.click('[data-a=arc]'); await p.waitForTimeout(300); await sh('02a_archive'); await p.click('.afolder'); await p.waitForTimeout(400); await sh('02_letter');
+  await p.click('[data-a=arc]'); await p.waitForTimeout(300); await sh('02a_archive'); await p.click('.afolder'); await p.waitForTimeout(500); await sh('02c_card'); await p.click('#letter'); await p.waitForTimeout(900); await sh('02_letter');
   await p.keyboard.press('Enter'); await p.waitForTimeout(400); await sh('03_desk');
   for (let pi = 0; pi < 4; pi++) {
     await p.evaluate(i => device(PHONES[i]), pi); await p.waitForTimeout(300);

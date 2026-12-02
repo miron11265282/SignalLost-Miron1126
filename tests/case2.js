@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
   await p.locator('.afolder').nth(1).click(); await p.waitForTimeout(400);
   if (await p.locator('#modal .btn.pri').count()) await p.locator('#modal .btn.pri').click();
   await p.waitForTimeout(300); await sh('02_letter');
-  await p.keyboard.press('Enter'); await p.waitForTimeout(400); await sh('03_desk');
+  await p.waitForTimeout(500); await sh('02c_card'); await p.click('#letter'); await p.waitForTimeout(900); await sh('02_letter'); await p.keyboard.press('Enter'); await p.waitForTimeout(400); await sh('03_desk');
   const n = await p.evaluate(() => PHONES.length);
   for (let pi = 0; pi < n; pi++) {
     await p.evaluate(i => device(PHONES[i]), pi); await p.waitForTimeout(400);

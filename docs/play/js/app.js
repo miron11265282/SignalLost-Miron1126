@@ -1,6 +1,6 @@
 // Signal Lost — экраны, телефоны, доска улик, сохранение.
 'use strict';
-const VER = '1.1.0';
+const VER = '1.2.0';
 const GH = 'https://github.com/miron11265282/SignalLost-Miron1126', TG = 'https://t.me/miron1126';
 const KEY = 'signallost1';
 const $ = s => document.querySelector(s);
@@ -123,7 +123,7 @@ function archive() {
     d.style.setProperty('--r', [-2, 1.5, -1, 2, -1.5][i % 5] + 'deg');
     if (open) d.onclick = () => {
       SND.fx.paper();
-      const start = () => { S.started = true; setCase(cs.id); save(); if (!Object.keys(C.unlocked).length && !C.got) letter(L(CASE.letter), L(CASE.from), desk); else desk(); };
+      const start = () => { S.started = true; setCase(cs.id); save(); if (!Object.keys(C.unlocked).length && !C.got) caseCard(() => letter(L(CASE.letter), L(CASE.from), desk)); else desk(); };
       if (done) modal(`<h2>${esc(L(cs.title))}</h2><p style="color:var(--dim)">${t('Дело раскрыто. Открыть заново с начала?', 'Case solved. Start it over?')}</p><div class="acts"><button class="btn" data-x>${t('Смотреть как есть', 'Open as is')}</button><button class="btn pri" data-y>${t('Заново', 'Restart')}</button></div>`,
         dd => { dd.querySelector('[data-x]').onclick = () => { modal(); start(); }; dd.querySelector('[data-y]').onclick = () => { modal(); S.cases[cs.id] = freshCase(cs); start(); }; });
       else start();
@@ -135,6 +135,16 @@ function archive() {
 }
 
 // ---------- письма ----------
+// титульная карточка дела: печатается под дождём, пропуск — клик или Enter
+function caseCard(next) {
+  const el = $('#letter'); el.innerHTML = '';
+  const bg = h('div', 'bg'); bg.style.cssText = 'position:absolute;inset:0;background-size:cover;filter:brightness(.45) blur(2px)';
+  bg.style.backgroundImage = `url(${PHOTO.render(CASE.final && CASE.final.shot || 'sea', S.lang, '', 'new').toDataURL()})`;
+  const c = h('div', 'ccard', `<div class="cn">${t('ДЕЛО №', 'CASE №')}${esc(CASE.num)}</div><div class="cy">${CASE.year}</div><div class="ct">${esc(L(CASE.title))}</div>`);
+  el.append(bg, h('div', 'rain'), h('div', 'shade'), c); show('letter');
+  let gone = false; const go = () => { if (gone) return; gone = true; el.onclick = null; c.classList.add('out'); setTimeout(next, 600); };
+  el.onclick = go; setTimeout(go, 4200); SND.fx.paper();
+}
 function letter(text, from, next) {
   const el = $('#letter'); el.innerHTML = '';
   const p = h('div', 'paper', `<div class="from">${esc(from)}</div><div class="txt">${esc(text)}</div>`);
@@ -443,6 +453,7 @@ function work(mode) {
   info.appendChild(g);
   const wc = h('div', 'card', `<h3>${t('Улики в блокноте', 'Clues in notebook')}</h3><div class="words">${C.words.map(w => `<span class="chip ${WORDS[w].cat}">${esc(L(WORDS[w].t))}</span>`).join('')}</div>`); wc.style.gridColumn = '1/3';
   info.appendChild(wc);
+  { const pc = PORTRAIT.render(ph.id); const dv = info.querySelector('.spec'); if (pc && dv) { pc.className = 'ptr'; dv.parentNode.insertBefore(pc, dv); } }
   info.onclick = e => { const r = e.target.closest('[data-i]'); if (!r) return; const it = ph.items.find(i => i.id === r.dataset.i); SND.fx.click(); work(C.solved[it.id] ? { view: it } : { pz: it }); if (it.msgs) { D.view = 'thread:' + it.id; renderOS(); } };
   body.appendChild(info);
   foot.innerHTML = '<span class="sp"></span>';
