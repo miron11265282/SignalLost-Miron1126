@@ -76,5 +76,6 @@ const SND = (() => {
     setVol(v) { vol = v; if (master) master.gain.value = v; },
     setAmb(on) { ambOn = on; if (amb) amb.gain.value = on ? 0.5 : 0; },
     voiceStart, voiceSet, voiceStop,
+    get ac() { init(); return ac; }, get out() { return master; },
   };
 })();

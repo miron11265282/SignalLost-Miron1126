@@ -280,6 +280,29 @@ const PHOTO = (() => {
     for (let i = 0; i < 90; i++) { const x = rnd() * W, y = rnd() * H, r = 1 + rnd() * 3; g.fillStyle = 'rgba(220,230,245,.25)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(x - r / 2, y - r / 2, 1, 1); }
     rainOver(g, 60, 0.12);
   };
+
+  // ночная дорога, велосипедное колесо на обочине
+  S.road = (g) => {
+    g.fillStyle = lin(g, 0, 120, [[0, '#05070c'], [1, '#161b26']]); g.fillRect(0, 0, W, 120);
+    g.fillStyle = '#0c0f14'; g.beginPath(); g.moveTo(0, 100); for (let x = 0; x <= W; x += 24) g.lineTo(x, 88 + rnd() * 18); g.lineTo(W, 120); g.lineTo(0, 120); g.fill();
+    g.fillStyle = '#1b1d22'; g.beginPath(); g.moveTo(130, 120); g.lineTo(190, 120); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+    g.fillStyle = '#c9b96a'; for (let i = 0; i < 6; i++) { const y = 126 + i * i * 4 + i * 6, w = 2 + i * 1.4; g.fillRect(160 - w / 2, y, w, 6 + i * 2); }
+    lamp(g, 28, 70, 80, 'rgba(255,225,160,.45)'); g.fillStyle = '#222'; g.fillRect(26, 70, 4, 60);
+    g.strokeStyle = '#8b8f96'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(258, 214, 22, 22, 0, 0, 7); g.stroke(); g.lineWidth = 1; for (let i = 0; i < 8; i++) { const a = i * 0.785; g.beginPath(); g.moveTo(258, 214); g.lineTo(258 + Math.cos(a) * 22, 214 + Math.sin(a) * 22); g.stroke(); }
+    rainOver(g, 60, 0.12);
+  };
+  // гараж, «Ровер» с разбитым бампером
+  S.garage = (g) => {
+    g.fillStyle = '#16140f'; g.fillRect(0, 0, W, H);
+    bricks(g, 0, 0, W, 150, '#2a2420'); g.fillStyle = '#1a1a1c'; g.fillRect(0, 150, W, 90);
+    g.fillStyle = '#2d2b27'; g.fillRect(150, 0, 20, 26); lamp(g, 160, 30, 140, 'rgba(255,230,160,.45)');
+    g.fillStyle = '#101214'; g.beginPath(); g.moveTo(50, 190); g.lineTo(66, 138); g.lineTo(130, 126); g.lineTo(210, 126); g.lineTo(262, 150); g.lineTo(274, 190); g.fill();
+    g.fillStyle = '#2b3138'; g.beginPath(); g.moveTo(80, 138); g.lineTo(134, 130); g.lineTo(176, 130); g.lineTo(204, 140); g.lineTo(84, 146); g.fill();
+    g.fillStyle = '#0a0a0a'; [90, 232].forEach(x => { g.beginPath(); g.arc(x, 192, 18, 0, 7); g.fill(); });
+    g.fillStyle = '#555a60'; g.beginPath(); g.moveTo(52, 176); g.lineTo(88, 164); g.lineTo(70, 184); g.lineTo(54, 190); g.fill(); g.fillStyle = '#d9d3c0'; g.fillRect(58, 174, 12, 3);
+    g.fillStyle = '#d6c690'; g.fillRect(104, 166, 40, 12); g.fillStyle = '#222'; g.font = 'bold 10px monospace'; g.fillText('K 417 BO', 107, 175);
+    g.strokeStyle = '#3a3f46'; g.lineWidth = 2; g.beginPath(); g.moveTo(40, 196); g.lineTo(34, 206); g.moveTo(46, 198); g.lineTo(44, 210); g.stroke();
+  };
   function degrade(g, cam) {
     const id = g.getImageData(0, 0, W, H), d = id.data;
     const [nz, warm, sat] = cam === 'old' ? [22, 4, 0.5] : cam === 'scan' ? [10, 14, 0.4] : [7, 0, 0.62];

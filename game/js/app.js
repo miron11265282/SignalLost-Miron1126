@@ -1,6 +1,6 @@
 // Signal Lost — экраны, телефоны, доска улик, сохранение.
 'use strict';
-const VER = '1.2.0';
+const VER = '1.7.0';
 const GH = 'https://github.com/miron11265282/SignalLost-Miron1126', TG = 'https://t.me/miron1126';
 const KEY = 'signallost1';
 const $ = s => document.querySelector(s);
@@ -38,11 +38,14 @@ const IC = {
   check: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
   lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>',
   files: '<svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg>',
+  soc: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>',
+  chat: '<svg viewBox="0 0 24 24"><path d="M3 5h13v9H8l-5 4zM18 9h3v9l-3-2h-6"/></svg>',
+  vid: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
   mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>',
   web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
   calls: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z"/></svg>',
 };
-const APPN = { gal: T('Галерея', 'Gallery'), msg: T('Сообщения', 'Messages'), rec: T('Диктофон', 'Recorder'), note: T('Заметки', 'Notes'), files: T('Файлы', 'Files'), mail: T('Почта', 'Mail'), web: T('Браузер', 'Browser'), calls: T('Звонки', 'Calls') };
+const APPN = { gal: T('Галерея', 'Gallery'), msg: T('Сообщения', 'Messages'), rec: T('Диктофон', 'Recorder'), note: T('Заметки', 'Notes'), files: T('Файлы', 'Files'), mail: T('Почта', 'Mail'), web: T('Браузер', 'Browser'), calls: T('Звонки', 'Calls'), soc: T('Лента', 'Feed'), chat: T('Диалоги', 'Chats'), vid: T('Видео', 'Video') };
 const LOCKT = { lisa: ['03:12', T('сб, 15 октября', 'Sat, October 15')], mark: ['06:48', T('15.10.2011', '15.10.2011')], viktor: ['23:59', T('03.03.2012', '03.03.2012')], anna: [null, null] };
 
 // ---------- сцена ----------
@@ -91,7 +94,7 @@ function title() {
     <button class="btn" data-a="set">${t('Настройки', 'Settings')}</button>
     ${window.mironHub || /Electron/.test(navigator.userAgent) ? `<button class="btn ghost" data-a="quit">${t('Выход', 'Quit')}</button>` : ''}</div>`);
   el.appendChild(inn);
-  el.appendChild(h('div', 'foot', `<span>v${VER} · Miron1126</span><a href="${GH}" target="_blank">GitHub</a><a href="${TG}" target="_blank">Telegram</a><span>${t('Все люди, места и устройства вымышлены. Фото — свободные (CC0), список в настройках.', 'All people, places and devices are fictional. Photos are free (CC0), credits in settings.')}</span>`));
+  el.appendChild(h('div', 'foot', `<span>v${VER} · Miron1126</span><a href="${GH}" target="_blank">GitHub</a><a href="${TG}" target="_blank">Telegram</a><span>${t('Все люди, места и устройства вымышлены. Снимки и портреты нарисованы в игре.', 'All people, places and devices are fictional. Photos and portraits are drawn in the game.')}</span>`));
   el.appendChild(langSw(title));
   inn.onclick = e => {
     const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; SND.init(); SND.fx.click();
@@ -116,7 +119,7 @@ function archive() {
   el.appendChild(topbar(t('Архив дел', 'Case archive'), t('выбери папку', 'pick a folder'), title_));
   const wrap = h('div', 'arch');
   CASES.forEach((cs, i) => {
-    const open = i === 0 || caseDone(CASES[i - 1].id), st = S.cases[cs.id], done = caseDone(cs.id), going = st && (Object.keys(st.solved).length || Object.keys(st.unlocked).length);
+    const open = i === 0 || caseDone(CASES[i - 1].id), st = S.cases[cs.id], done = caseDone(cs.id), going = st && (Object.keys(st.solved || {}).length || Object.keys(st.unlocked || {}).length);
     const d = h('div', 'afolder' + (open ? '' : ' locked'), `<div class="tabn">№${cs.num}</div><div class="no">${String(cs.no).padStart(2, '0')}</div>
       <h3>${esc(L(cs.title))}</h3><p>${esc(L(cs.short))}</p><div class="meta">${cs.year} · ${cs.phones.length} ${t('устр.', 'devices')}</div>
       <div class="stmp">${done ? t('РАСКРЫТО', 'SOLVED') : going ? t('В РАБОТЕ', 'IN PROGRESS') : open ? t('НОВОЕ', 'NEW') : t('ЗАКРЫТО', 'LOCKED')}</div>`);
@@ -195,7 +198,7 @@ function desk() {
   const mat = h('div', 'mat', `<div class="lbl">${t('СТАНЦИЯ ВОССТАНОВЛЕНИЯ ДАННЫХ', 'DATA RECOVERY STATION')}</div>`); el.appendChild(mat);
   const n = C.got + 1;
   PHONES.slice(0, n).forEach((ph, i) => {
-    const big = DIM[ph.model].w > 400, two = n > 4, per = two ? Math.ceil(n / 2) : n;
+    const big = DIM[ph.model].w > 400, two = n > 3, per = two ? Math.ceil(n / 2) : n;
     const { p, sc } = phoneEl(ph.model); const sx = Math.min((two ? 0.4 : 0.5) * (big ? 0.62 : 1), two ? 230 / DIM[ph.model].h : 9);
     const w = DIM[ph.model].w * sx, hh = DIM[ph.model].h * sx;
     const row = two ? (i < per ? 0 : 1) : 0, col = two ? i % per : i, cnt = two ? (row ? n - per : per) : n;
@@ -222,6 +225,7 @@ function desk() {
   const nxt = PHONES.slice(0, n).find(p => !C.boardDone[p.id]);
   const hint = !nxt ? t('Дело раскрыто.', 'The case is solved.') : !C.unlocked[nxt.id] ? t('Возьми со стола новый телефон.', 'Pick up the new phone on the desk.') : doneItems(nxt) ? t('Всё восстановлено. Открой доску улик и сведи факты.', 'Everything is recovered. Open the evidence board and connect the facts.') : t('Продолжай восстанавливать данные.', 'Keep recovering data.');
   el.appendChild(h('div', 'deskhint', hint));
+  { const ab = h('button', 'btn', t('Помощник', 'Assistant') + ' <span class="k">A</span>'); ab.style.cssText = 'position:absolute;left:60px;bottom:50px'; ab.onclick = assistant; el.appendChild(ab); const rb = h('button', 'btn', t('Радио', 'Radio') + ' <span class="k">R</span>'); rb.style.cssText = 'position:absolute;left:230px;bottom:50px'; rb.onclick = radio; el.appendChild(rb); }
   show('desk');
 }
 function PHOTOS_AFTER() { const ph = PHONES[C.after]; C.after = -1; save(); letter(L(ph.after), t('Новости по делу', 'Case update'), desk); }
@@ -298,9 +302,9 @@ function renderOS() {
     const g = h('div', 'grid'); col.appendChild(g); g.style.overflow = 'auto';
     ph.items.filter(i => i.app === 'gal').forEach(it => {
       const th = h('div', 'thumb'); const ok = it.ok || C.solved[it.id];
-      const c = ok ? PHOTO.render(it.scene, S.lang, it.stamp, camOf(ph, it)) : noise(it.id);
+      const c = ok ? PHOTO.render(it.scene || (it.photos && it.photos[0].scene) || 'sea', S.lang, it.stamp || '', camOf(ph, it)) : noise(it.id);
       th.appendChild(c); if (!ok) th.appendChild(h('span', 'warn', t('ПОВРЕЖДЁН', 'CORRUPT')));
-      th.onclick = () => { SND.fx.click(); if (ok) { D.view = 'photo:' + it.id; renderOS(); work({ view: it }); } else work({ pz: it }); };
+      th.onclick = () => { SND.fx.click(); if (ok && !it.scene) work({ view: it }); else if (ok) { D.view = 'photo:' + it.id; renderOS(); work({ view: it }); } else work({ pz: it }); };
       g.appendChild(th);
     });
     return;
@@ -330,7 +334,7 @@ function renderOS() {
     if (!C.solved[it.id]) { const a = h('div', 'act', t('Извлечь из памяти', 'Carve from memory')); a.onclick = () => work({ pz: it }); col.appendChild(a); }
     D.thread = th; return;
   }
-  if (['files', 'web', 'calls'].includes(v)) {
+  if (['files', 'web', 'calls', 'soc', 'chat', 'vid'].includes(v)) {
     col.appendChild(hd(L(APPN[v]), 'home'));
     const ls = h('div', 'list'); col.appendChild(ls);
     ph.items.filter(i => i.app === v).forEach(it => {
@@ -413,7 +417,7 @@ function work(mode) {
   R.append(head, body, foot);
   if (mode && mode.pz) {
     const it = mode.pz;
-    head.innerHTML = `<div><div class="meta">${t('Восстановление', 'Recovery')} · ${esc(L(it.name) || L(it.contact) || '')}</div><h2>${{ strips: t('Сборка секторов', 'Sector reassembly'), tiles: t('Склейка снимка', 'Photo mending'), hex: t('Вырезание из дампа', 'Dump carving'), audio: t('Очистка записи', 'Audio cleanup'), cipher: t('Расшифровка', 'Decryption'), sig: t('Сигнатуры файлов', 'File signatures'), timeline: t('Хронология звонков', 'Call timeline'), exif: t('Метаданные снимков', 'Photo metadata') }[it.puzzle] || ''}</h2></div><div class="sp"></div>`;
+    head.innerHTML = `<div><div class="meta">${t('Восстановление', 'Recovery')} · ${esc(L(it.name) || L(it.contact) || '')}</div><h2>${{ strips: t('Сборка секторов', 'Sector reassembly'), tiles: t('Склейка снимка', 'Photo mending'), hex: t('Вырезание из дампа', 'Dump carving'), audio: t('Очистка записи', 'Audio cleanup'), cipher: t('Расшифровка', 'Decryption'), sig: t('Сигнатуры файлов', 'File signatures'), talk: t('Разговор', 'Interview'), video: t('Видеозапись', 'Video footage'), timeline: t('Хронология звонков', 'Call timeline'), exif: t('Метаданные снимков', 'Photo metadata') }[it.puzzle] || ''}</h2></div><div class="sp"></div>`;
     const bk = h('button', 'btn', t('Отложить', 'Set aside')); bk.onclick = () => work(null); head.appendChild(bk);
     C.hex[it.id] = C.hex[it.id] || {};
     const ctx = { lang: S.lang, t, cam: camOf(ph, it), toast, state: C.hex[it.id],
@@ -429,11 +433,15 @@ function work(mode) {
     head.innerHTML = `<div><div class="meta">${t('Восстановлено', 'Recovered')}</div><h2>${esc(L(it.name) || '')}</h2></div><div class="sp"></div>`;
     const bk = h('button', 'btn', t('К списку', 'To the list')); bk.onclick = () => work(null); head.appendChild(bk);
     const box = h('div', '', ''); box.style.cssText = 'padding:40px;display:flex;flex-direction:column;align-items:center;gap:20px;height:100%;overflow:auto';
+    if (it.talk) box.appendChild(h('div', 'card', `<h3>${t('Разговор', 'Interview')} · ${esc(L(it.talk.who))}</h3>` + (C.hex[it.id].asked || []).map(i => `<div class="tlog" style="max-height:none;margin-bottom:8px"><div class="me">${esc(L(it.talk.q[i].ask))}</div><div class="they">${esc(L(it.talk.q[i].ans))}</div></div>`).join('')));
+    if (it.posts) box.appendChild(h('div', 'feed', it.posts.map(p => `<div class="post"><small>${esc(L(p.who))} · ${esc(p.date)}</small>${esc(L(p.t))}<div class="lk">${esc(L(p.lk || ''))}</div></div>`).join('')));
+    if (it.video) { const vc = PHOTO.render(it.video.scene, S.lang, it.video.time, 'old'); vc.style.cssText = 'width:560px;box-shadow:0 0 0 6px #e8e2d6'; box.appendChild(vc); box.appendChild(h('div', '', `<div style="font:20px var(--mono);color:var(--amb)">${esc(it.video.plate)}</div><div style="max-width:560px;text-align:center">${esc(L(it.cap || ''))}</div>`)); }
     if (it.calls) box.appendChild(h('div', 'card', `<h3>${t('Журнал звонков', 'Call log')}</h3>` + it.calls.map(c => `<div class="items"><div class="it"><b style="font-family:var(--mono);width:60px">${c.time}</b>${esc(L(c.who))}<span style="color:var(--dim);margin-left:12px">${esc(L(c.note))}</span><span class="s ok">${c.dur}</span></div></div>`).join('')));
     if (it.files) box.appendChild(h('div', 'card', `<h3>${t('Восстановленные файлы', 'Restored files')}</h3>` + it.files.map(f => `<div class="items"><div class="it"><b style="font-family:var(--mono)">${f.name}.${f.ext.toLowerCase()}</b><span class="s ok">${f.size}</span></div></div>`).join('') + (it.text ? `<div style="margin-top:16px;background:var(--paper);color:#222;padding:18px 22px;font:18px/1.5 var(--hand)">${esc(L(it.text))}</div>` : '')));
     if (it.photos) it.photos.forEach(p => { const c = PHOTO.render(p.scene, S.lang, p.date.slice(0, 16), 'old'); c.style.cssText = 'width:480px;box-shadow:0 0 0 6px #e8e2d6'; box.appendChild(c); box.appendChild(h('div', '', `<div style="color:var(--dim);font:14px var(--mono)">${p.file} · ${p.gps}</div><div style="max-width:600px;text-align:center">${esc(L(p.desc))}</div>`)); });
     if (it.scene) { const c = PHOTO.render(it.scene, S.lang, it.stamp, camOf(ph, it)); c.style.cssText = 'width:704px;box-shadow:0 0 0 8px #e8e2d6,0 20px 40px rgba(0,0,0,.5)'; box.appendChild(c); box.appendChild(h('div', '', `<div style="color:var(--dim);font-size:15px;max-width:700px;text-align:center">${esc(L(it.cap))}</div>`)); }
     if (it.lines) box.appendChild(h('div', 'card', `<h3>${t('Расшифровка записи', 'Transcript')}</h3><div style="font:19px/1.7 var(--serif);max-width:760px">${it.lines.map(l => esc(L(l))).join('<br>')}</div>`));
+    if (it.lines && window.speechSynthesis) { const sb = h('button', 'btn', t('▶ Озвучить запись', '▶ Read the recording aloud')); sb.onclick = () => { try { speechSynthesis.cancel(); it.lines.forEach(l => { const u = new SpeechSynthesisUtterance(String(L(l)).replace(/^\(.*\)$/, '')); u.lang = S.lang === 'ru' ? 'ru-RU' : 'en-US'; u.rate = 0.88; u.pitch = 0.7; speechSynthesis.speak(u); }); } catch (e) {} }; box.appendChild(sb); }
     if (it.app === 'note' || (it.key && it.text)) box.appendChild(h('div', '', `<div style="width:760px;background:var(--paper);color:#2a241c;padding:26px 30px;font:21px/1.6 var(--hand)">${esc(L(it.text))}</div>`));
     body.appendChild(box); return;
   }
@@ -468,7 +476,7 @@ function solved(it) {
   setTimeout(() => {
     gain(it.gain);
     if (cur !== 'device' || !D || D.work?.pz !== it) return;
-    if (it.app === 'gal') D.view = 'photo:' + it.id;
+    if (it.app === 'gal' && it.scene) D.view = 'photo:' + it.id;
     if (it.msgs) D.view = 'thread:' + it.id;
     renderOS(); work(it.msgs ? null : { view: it });
     if (doneItems(D.ph)) setTimeout(() => cur === 'device' && toast(t('Все файлы этого телефона восстановлены. Пора к доске улик (B).', 'All files on this phone are recovered. Time for the evidence board (B).')), 2600);
@@ -512,7 +520,7 @@ function board(id) {
         if (Object.keys(C.boardDone).length === PHONES.length) ach('board');
         if (idx < PHONES.length - 1 && C.got < idx + 1) { C.got = idx + 1; C.after = idx; }
         save(); board(sel);
-        setTimeout(() => { if (idx === PHONES.length - 1) choice(); else if (C.after >= 0) desk(); }, 1700);
+        setTimeout(() => { if (idx === PHONES.length - 1) accuse(); else if (C.after >= 0) desk(); }, 1700);
       } else { SND.fx.bad(); msg.className = 'msg no'; msg.textContent = t(`Не сходится. Верно ${okN} из ${nb}.`, `Doesn't fit. ${okN} of ${nb} right.`); }
     };
     hint.onclick = () => { C.hints++; save(); msg.className = 'msg'; msg.textContent = L(bd.hint); };
@@ -567,6 +575,27 @@ function notebook() {
     + cats.map(([c, n]) => `<div class="row" style="align-items:flex-start"><label style="flex:none;width:150px;color:var(--dim)">${n}</label><div class="words">${C.words.filter(w => WORDS[w].cat === c).map(w => `<span class="chip ${c}">${esc(L(WORDS[w].t))}</span>`).join('')}</div></div>`).join('')
     + `<div class="acts"><button class="btn pri" data-x>${t('Закрыть', 'Close')}</button></div>`, d => d.querySelector('[data-x]').onclick = () => modal());
 }
+// помощник мастерской: сценарные подсказки по состоянию дела (живого ИИ в игре нет — ключ в клиенте не спрячешь)
+function assistant() {
+  const nxt = PHONES.slice(0, C.got + 1).find(p => !C.boardDone[p.id]);
+  const open = nxt && C.unlocked[nxt.id] ? nxt.items.find(i => !i.ok && !C.solved[i.id]) : null;
+  const how = { hex: ['Найди заголовки записей (подсвечены) и кликни по каждому.', 'Find the record headers (highlighted) and click each.'], strips: ['Выровняй полосы так, чтобы линии совпали.', 'Line the strips up until the lines match.'], tiles: ['Повороти кусочки и обменяй их местами, пока снимок не сойдётся.', 'Rotate and swap the tiles until the picture fits.'], audio: ['Сузь полосу частот ползунками, пока шум не уйдёт.', 'Narrow the frequency band with the sliders until the noise drops.'], cipher: ['Сдвигай буквы стрелками: рядом пишут слова, которые уже есть в блокноте.', 'Shift the letters with the arrows; look for words from your notebook.'], sig: ['Сверь первые байты со справочником.', 'Match the first bytes with the reference.'], timeline: ['Разложи звонки по смыслу: кто кому и о чём.', 'Order the calls by meaning: who called whom and why.'], exif: ['Координаты в метаданных совпадают с точками на карте.', 'The coordinates in the metadata match the points on the map.'], talk: ['Задавай вопросы про время и людей; ложные следы тратят терпение.', 'Ask about times and people; false leads burn patience.'], video: ['Ищи кадр, где машина целиком в кадре. Стрелки ←/→ двигают по кадру.', 'Find the frame where the car is fully in view. ← / → step a frame.'] };
+  const lines = [];
+  if (!nxt) lines.push(t('Все устройства разобраны. Осталось сделать выбор.', 'All devices are done. Only the choice is left.'));
+  else if (!C.unlocked[nxt.id]) lines.push(t(`Следующее: «${L(nxt.title)}». Он заблокирован. Нажми подсказку в самом устройстве или поищи код в письмах и блокноте.`, `Next: "${L(nxt.title)}". It is locked. Use the hint in the device or look for the code in the letters and notebook.`));
+  else if (open) lines.push(t(`Займись «${L(open.name) || L(open.contact)}». `, `Work on "${L(open.name) || L(open.contact)}". `) + (how[open.puzzle] ? L({ ru: how[open.puzzle][0], en: how[open.puzzle][1] }) : ''));
+  else lines.push(t('Всё восстановлено. Открой доску улик (B) и сведи факты.', 'Everything is recovered. Open the evidence board (B) and connect the facts.'));
+  lines.push(t(`В блокноте улик: ${C.words.length}. Подсказок использовано: ${C.hints}.`, `Clues in the notebook: ${C.words.length}. Hints used: ${C.hints}.`));
+  modal(`<h2>${t('Помощник Лео', 'Assistant Leo')}</h2><div class="tlog" style="max-height:none">${lines.map(l => `<div class="they">${esc(l)}</div>`).join('')}</div><div class="acts"><button class="btn pri" data-x>${t('Спасибо', 'Thanks')}</button></div>`, d => d.querySelector('[data-x]').onclick = () => modal());
+}
+// радио: свои песни; ключ R на столе
+function radio() {
+  const body = () => `<h2>${t('Радио «Сольск 102,7»', 'Radio "Solsk 102.7"')}</h2><div class="items">${MUSIC.TRACKS.map((tr, i) => `<div class="it go" data-t="${i}"><span class="ico">${IC.rec}</span>${esc(L(tr.t))}<span class="s ${MUSIC.on && MUSIC.cur === i ? 'ok' : ''}">${MUSIC.on && MUSIC.cur === i ? t('играет', 'playing') : tr.bpm + ' bpm'}</span></div>`).join('')}</div>
+    <div class="acts"><button class="btn" data-n>${t('Дальше', 'Next')}</button><button class="btn" data-s>${t('Выключить', 'Stop')}</button><button class="btn pri" data-x>${t('Закрыть', 'Close')}</button></div>`;
+  const bind = d => { d.onclick = e => { const r = e.target.closest('[data-t]'); if (r) { SND.init(); MUSIC.start(+r.dataset.t); save(); modal(body(), bind); }
+    if (e.target.closest('[data-n]')) { SND.init(); MUSIC.next(); save(); modal(body(), bind); } if (e.target.closest('[data-s]')) { MUSIC.stop(); save(); modal(body(), bind); } if (e.target.closest('[data-x]')) modal(); }; };
+  modal(body(), bind);
+}
 function lettersDlg() {
   const ls = [[t('Письмо Артёма', "Artyom's letter"), L(CASE.letter)], ...PHONES.slice(0, C.got).map((p, i) => [t('Новости по делу', 'Case update') + ' ' + (i + 1), L(p.after)])];
   modal(`<h2>${t('Письма', 'Letters')}</h2>` + ls.map(([a, b]) => `<div class="card" style="margin-bottom:12px"><h3>${esc(a)}</h3><div style="white-space:pre-wrap;font:15px/1.6 var(--serif)">${esc(b)}</div></div>`).join('') + `<div class="acts"><button class="btn pri" data-x>${t('Закрыть', 'Close')}</button></div>`, d => d.querySelector('[data-x]').onclick = () => modal());
@@ -592,7 +621,7 @@ function settings() {
 }
 function rerender() {
   PHONES.forEach(p => delete p._wall);
-  if (cur === 'title') title(); else if (cur === 'desk') desk(); else if (cur === 'device') device(D.ph); else if (cur === 'board') board(BD); else if (cur === 'ending') C.ending ? ending(C.ending) : choice(); else title();
+  if (cur === 'title') title(); else if (cur === 'desk') desk(); else if (cur === 'device') device(D.ph); else if (cur === 'board') board(BD); else if (cur === 'ending') C.ending ? ending(C.ending) : accuse(); else title();
 }
 
 // ---------- клавиши ----------
@@ -604,6 +633,8 @@ addEventListener('keydown', e => {
   if ((e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') && cur === 'device' && D.work && D.work.pz && wkClean && wkClean.hint) { C.hints++; save(); wkClean.hint(); }
   if (e.key === 'Escape') { if (cur === 'device') { if (D.work) work(null); else desk(); } else if (cur === 'board') { $('#board .top [data-a=back]').click(); } else if (cur === 'desk') title(); }
   if ((e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') && ['desk', 'device', 'board'].includes(cur)) notebook();
+  if ((e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') && cur === 'desk') radio();
+  if ((e.key === 'a' || e.key === 'A' || e.key === 'ф' || e.key === 'Ф') && cur === 'desk') assistant();
   if ((e.key === 'b' || e.key === 'B' || e.key === 'и' || e.key === 'И') && ['desk', 'device'].includes(cur)) board();
   if (e.key === 'F11' && !window.mironHub) { e.preventDefault(); if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
 });

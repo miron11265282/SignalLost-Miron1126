@@ -12,6 +12,12 @@ const PORTRAIT = (() => {
     r_vera: { skin: '#e2c2aa', hair: '#a8452f', style: 'long', top: '#2e2e36', bg: '#3a2a2e' },
     r_gleb: { skin: '#c79b80', hair: '#1a1a1a', style: 'short', top: '#5a4a3a', bg: '#26332f', beard: true },
     r_sd:   { skin: '#c79b80', hair: '#1a1a1a', style: 'short', top: '#5a4a3a', bg: '#2b2f3c', beard: true },
+    sus_rustam: { skin: '#c9a283', hair: '#1c1814', style: 'short', top: '#4a4638', bg: '#2e3430', beard: true },
+    sus_dmitry: { skin: '#e0bfa6', hair: '#6a4a2a', style: 'side', top: '#22262e', bg: '#33303a' },
+    sus_egor: { skin: '#d9b59b', hair: '#2a211b', style: 'short', top: '#3b4a5a', bg: '#2a2f38', glasses: true },
+    sus_valery: { skin: '#d2ad92', hair: '#8c8a86', style: 'side', top: '#1e2128', bg: '#322b26', scarf: false },
+    sus_anton: { skin: '#d4b098', hair: '#4a3a2c', style: 'short', top: '#4a525a', bg: '#2a3036', glasses: true },
+    sus_alex: { skin: '#c79b80', hair: '#1a1a1a', style: 'short', top: '#3a4638', bg: '#26332f' },
     r_kalinin: { skin: '#d4ae94', hair: '#9a9a96', style: 'side', top: '#22262e', bg: '#2e2a26', scarf: true }
   };
   let seed = 5; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
