@@ -2,7 +2,7 @@
 
 **Детективная головоломка о стёртых данных.** Вам присылают старые телефоны, а вы достаёте из них то, что люди удалили: фото, переписку, голосовые записи. Из обрывков складывается история Лизы Орловой, пропавшей в ночь Праздника маяка в 2011 году.
 
-[English](README.en.md) · [Сайт](https://miron11265282.github.io/SignalLost-Miron1126/) · [Играть в браузере](https://miron11265282.github.io/SignalLost-Miron1126/play/) · [Скачать](https://github.com/miron11265282/SignalLost-Miron1126/releases/latest)
+[English](README.en.md) · [Сайт](https://miron11265282.github.io/SignalLost-Miron1126/) · [Играть в браузере](https://miron11265282.github.io/SignalLost-Miron1126/play/) · [Скачать](https://github.com/miron11265282/SignalLost-Miron1126/releases/latest) · [Канал в Telegram](https://t.me/Claude_Coding_Miron1126) · [Telegram](https://t.me/miron1126)
 
 ![Сборка секторов фото](.github/media/ru_strips.jpg)
 
