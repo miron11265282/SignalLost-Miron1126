@@ -1,7 +1,7 @@
 // 1.6: деньги, опыт и уровни, магазин оформления, рейтинг (Supabase, по желанию), редактор своих дел.
 'use strict';
 (() => {
-  const SB = 'https://rkoezslxozormipeyutc.supabase.co', KEY = 'sb_publishable_uo17vCXdPHkBC8g2pm2ocg_XQwHXVcn';
+  const SB = 'https://zzpppkjjajuexqupcvbw.supabase.co', KEY = 'sb_publishable_tH5659YT99mhzk0edJhu5w_YUxSiD9r';
   if (window.MIRON) MIRON.init({ game: 'signallost' });
   const eco = () => { const e = S.eco || (S.eco = {}); if (e.money == null) e.money = 0; if (e.xp == null) e.xp = 0; if (!e.themes) e.themes = ['wood']; if (!e.theme) e.theme = 'wood'; if (!e.id) e.id = 'p' + Math.random().toString(36).slice(2, 10); return e; };
   const TITLES = [T('Стажёр', 'Intern'), T('Техник', 'Technician'), T('Мастер', 'Repairman'), T('Эксперт', 'Expert'), T('Детектив', 'Detective'), T('Легенда', 'Legend')];
