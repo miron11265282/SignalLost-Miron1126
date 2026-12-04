@@ -66,6 +66,7 @@ function modal(html, on) { const m = $('#modal'); if (html == null) { m.classNam
 
 function ach(id) {
   if (S.ach[id]) return; S.ach[id] = Date.now(); save();
+  if (window.MIRON) try { MIRON.ach('signallost', id); } catch (e) {}
   const a = ACH.find(x => x.id === id); if (a) setTimeout(() => toast(`<b style="color:var(--amb)">${t('Достижение', 'Achievement')}</b> · ${esc(L(a.t))}`), 600);
 }
 function hub() {

@@ -2,6 +2,7 @@
 'use strict';
 (() => {
   const SB = 'https://rkoezslxozormipeyutc.supabase.co', KEY = 'sb_publishable_uo17vCXdPHkBC8g2pm2ocg_XQwHXVcn';
+  if (window.MIRON) MIRON.init({ game: 'signallost' });
   const eco = () => { const e = S.eco || (S.eco = {}); if (e.money == null) e.money = 0; if (e.xp == null) e.xp = 0; if (!e.themes) e.themes = ['wood']; if (!e.theme) e.theme = 'wood'; if (!e.id) e.id = 'p' + Math.random().toString(36).slice(2, 10); return e; };
   const TITLES = [T('Стажёр', 'Intern'), T('Техник', 'Technician'), T('Мастер', 'Repairman'), T('Эксперт', 'Expert'), T('Детектив', 'Detective'), T('Легенда', 'Legend')];
   const level = () => Math.min(TITLES.length - 1, Math.floor(Math.sqrt(eco().xp / 25)));
@@ -36,11 +37,13 @@
   function score() { let s = eco().xp; Object.entries(S.cases || {}).forEach(([id, c]) => { if (c.ending) s += 1000 - 40 * (c.hints || 0) - 100 * (c.miss || 0); }); return Math.max(0, s); }
   async function board_() {
     const e = eco(); const nick = (S.set && S.set.nick) || '';
-    modal(`<h2>${t('Рейтинг мастеров', 'Leaderboard')}</h2><div class="row"><label>${t('Ваш счёт', 'Your score')}: <b>${score()}</b></label></div><div class="row"><label>${t('Имя', 'Name')}</label><input id="nk" maxlength="16" value="${esc(nick)}" style="background:#0e0e10;border:1px solid #333;color:var(--ink);padding:6px 10px;border-radius:5px"><button class="btn" id="snd">${t('Отправить счёт', 'Submit score')}</button></div><div class="items" id="lbl"><div class="it">${t('Загрузка…', 'Loading…')}</div></div><div class="acts"><button class="btn pri" data-x>${t('Закрыть', 'Close')}</button></div>`, d => {
+    modal(`<h2>${t('Рейтинг мастеров', 'Leaderboard')}</h2><div class="row"><label>${t('Ваш счёт', 'Your score')}: <b>${score()}</b></label></div><div class="row"><label>${t('Имя', 'Name')}</label><input id="nk" maxlength="16" value="${esc(nick)}" style="background:#0e0e10;border:1px solid #333;color:var(--ink);padding:6px 10px;border-radius:5px"><button class="btn" id="snd">${t('Отправить счёт', 'Submit score')}</button></div><div class="row"><button class="btn" id="acc">${t('Аккаунт Miron: один на все игры', 'Miron account: one for all games')}</button></div><div class="items" id="lbl"><div class="it">${t('Загрузка…', 'Loading…')}</div></div><div class="acts"><button class="btn pri" data-x>${t('Закрыть', 'Close')}</button></div>`, d => {
       d.querySelector('[data-x]').onclick = () => modal();
       const load = async () => { const box = d.querySelector('#lbl'); try { const r = await fetch(`${SB}/rest/v1/signallost_scores?select=name,score&order=score.desc&limit=10`, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } }); if (!r.ok) throw 0; const j = await r.json(); box.innerHTML = j.length ? j.map((x, i) => `<div class="it"><b style="width:28px">${i + 1}</b>${esc(x.name)}<span class="s ok">${x.score}</span></div>`).join('') : `<div class="it">${t('Пока пусто. Будь первым.', 'Empty so far. Be the first.')}</div>`; } catch (er) { box.innerHTML = `<div class="it">${t('Нет связи с рейтингом. Игра работает и без него.', 'The leaderboard is unreachable. The game works without it.')}</div>`; } };
       d.querySelector('#snd').onclick = async () => { const nm = d.querySelector('#nk').value.trim().slice(0, 16); if (!nm) return toast(t('Введи имя.', 'Enter a name.')); S.set = S.set || {}; S.set.nick = nm; save();
-        try { const r = await fetch(`${SB}/rest/v1/signallost_scores?on_conflict=pid`, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ pid: e.id, name: nm, score: score() }) }); if (!r.ok) throw 0; toast(t('Счёт отправлен.', 'Score submitted.')); load(); } catch (er) { toast(t('Не удалось отправить.', 'Could not submit.')); } };
+        // общий аккаунт всех игр Мирона (js/miron.js): счёт пишет только его владелец
+        try { const ses = await MIRON.session(); if (!ses) throw 0; await MIRON.rest('signallost_scores?on_conflict=pid', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { pid: e.id, name: nm, score: score(), user_id: ses.user.id, updated_at: new Date().toISOString() } }); Object.keys(S.ach || {}).forEach(id => MIRON.ach('signallost', id)); toast(t('Счёт отправлен.', 'Score submitted.')); load(); } catch (er) { toast(t('Не удалось отправить.', 'Could not submit.')); } };
+      d.querySelector('#acc').onclick = () => MIRON.panel(S.lang);
       load();
     });
   }
