@@ -1,3 +1,4 @@
+-- УСТАРЕЛО: вся схема теперь в одном месте, MironHub/supabase/migrations (применяется workflow Database). Этот файл оставлен для истории.
 -- Рейтинг Signal Lost (необязательно). Выполнить один раз в SQL Editor проекта Supabase.
 create table if not exists public.signallost_scores (
   pid text primary key check (char_length(pid) between 4 and 24),
